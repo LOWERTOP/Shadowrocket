@@ -121,6 +121,7 @@
 >     * [代理类型](#代理类型)
 >     * [开启UDP转发](#开启udp转发)
 >     * [禁用STUN](#禁用stun)
+>     * [TLS](#tls)
 >     * [Tailscale](#tailscale)
 >     * [权限](#权限)
 >     * [隐藏VPN图标](#隐藏vpn图标)
@@ -1136,6 +1137,9 @@
 > > `dns`：使用脚本作为DNS 解析器<br>
 > > `cron`：在指定时间运行脚本
 > 
+> **HTTP/2 响应尾部头（Trailers）：**
+> > 自版本 [2.2.94 (3549)](https://t.me/ShadowrocketNews/1710) 起支持通过脚本处理及模拟 HTTP/2 响应尾部头。Trailers 是位于响应正文之后的头字段，常用于传递 gRPC 调用状态等信息
+> 
 > **引擎：**
 > > `auto`：自动选择脚本引擎<br>
 > > `jsc`：适用于小型、简单、频繁调用的脚本，例如规则、DNS等<br>
@@ -1564,6 +1568,18 @@
 >
 > 若在配置文件 [隐式参数](#隐式参数) 中使用 `stun-response-ip` 的相关命令，则此处的开关状态将被忽略
 
+### [TLS](#使用目录)
+
+> TLS 指纹用于模拟不同客户端发起 TLS 握手时的 ClientHello 特征
+>
+> * **强制指纹**
+>   
+>   自版本 [2.2.94](https://t.me/ShadowrocketNews/1717) 起支持全局强制指纹设置，用于统一指定 TLS 指纹
+>
+> * **指纹类型**
+>   
+>   2.2.94 新增 Chrome 155 指纹，可根据需要选择
+
 ### [Tailscale](#使用目录)
 
 > Shadowrocket 自版本 **[2.2.89 (3314)](https://t.me/ShadowrocketNews/1527)** 起增加 **[Tailscale](https://tailscale.com/docs)** 全局隧道模组
@@ -1603,6 +1619,10 @@
 >   根据用户的网络规则对流量进行路由。部分网络需要启用此项才能访问非 `100.*.*.*` 的 IP 地址
 >   
 >   此功能对应 Tailscale 的接受 **[子网路由](https://tailscale.com/docs/features/subnet-routers#how-subnet-routers-work)** 功能，即客户端是否接受并使用 tailnet 中其他设备广播的子网路由。另可参见 **[管理客户端偏好](https://tailscale.com/docs/features/client/manage-preferences#use-tailscale-subnets)**
+>
+> * **连接状态**
+>   
+>   自测试版 [2.2.95 (3576)](https://t.me/ShadowrocketNews/1725) 起支持显示中继状态、对等设备的连接路径及握手时间，可用于判断当前连接方式及排查连接异常
 
 ### [权限](#使用目录)
 
